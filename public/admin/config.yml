@@ -1,0 +1,24 @@
+backend:
+  name: github
+  repo: mike9739/portfolio
+  branch: main
+  # Base for the OAuth `begin` endpoint: {base_url}/{auth_endpoint}
+  base_url: https://miguelvu.com
+  auth_endpoint: api/begin
+
+# Uploaded images are committed to the repo and served statically.
+media_folder: "public/images/blog"
+public_folder: "/images/blog"
+
+collections:
+  - name: "blog"
+    label: "Blog"
+    folder: "src/content/posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { name: "title", label: "Title", widget: "string" }
+      - { name: "date", label: "Publish Date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - { name: "tags", label: "Tags", widget: "list", required: false, default: [] }
+      - { name: "excerpt", label: "Excerpt", widget: "text", required: false }
+      - { name: "body", label: "Body", widget: "markdown" }
