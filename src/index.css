@@ -8,7 +8,15 @@
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
 
-  --color-card: hsl(var(--card))
+  --color-card: hsl(var(--card));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-input: hsl(var(--input));
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-pulse-subtle: pulse-subtle 4s ease-in-out infinite;
@@ -76,6 +84,14 @@
     --primary: 250 47% 60%;
     --primary-foreground: 210 40% 98%;
 
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --input: 214 32% 91%;
+
     --border: 214 32% 91%;
   }
 
@@ -88,6 +104,14 @@
     --primary: 250 65% 65%;
     --primary-foreground: 213 31% 91%;
 
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --input: 217 33% 20%;
+
     --border: 217 33% 20%;
   }
 
@@ -96,7 +120,7 @@
   }
 
   html {
-    @apply scroll-smooth
+    @apply scroll-smooth;
 
   }
 
@@ -135,6 +159,10 @@
 @utility text-glow {
   @apply relative;
   text-shadow: 0 0 10px rgba(167,139,250,05);
+}
+
+@utility text-gradient {
+  @apply bg-linear-to-r from-primary to-purple-500 bg-clip-text text-transparent;
 }
 
 @utility card-hover {

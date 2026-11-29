@@ -7,13 +7,15 @@ export const HeroSection = () => {
     <div className="container max-w-4xl mx-auto text-center z-10">
         <div className="space-y-6">
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-                <span className="opacity-0 animate-fade-in">Hello World!,  I'm </span>
+                <span className="opacity-0 animate-fade-in">Hello World! I'm </span>
                 <span className="text-primary opacity-0 animate-fade-in-delay-1">Miguel </span>
                 <span className="text-gradient ml-2 opacity-0 animate-fade-in-delay-1">Vazquez</span>
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-2-2xl mx-auto opacity-0 animate-fade-in-delay-3">
-            I'm a Software Engineer with over 5 years of experience specializing in PHP (Laravel), Python(Django), and JavaScript, with a strong focus on backend development, API
-            integration, and process automation. l have proven track record of building scalable, high-performance web applications 
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto opacity-0 animate-fade-in-delay-3">
+            I build the backend systems that keep web applications fast, reliable, and ready to scale. As a Software Engineer
+            with 5+ years of experience, I specialize in PHP (Laravel), Python (Django), and JavaScript — turning complex
+            requirements into clean APIs, seamless integrations, and automated workflows. I care about the details that make
+            software robust, maintainable, and a pleasure to use.
             </p>
             <div className="pt-4 opacity-0 animate-fade-in-delay-4">
                 <a className="cosmic-button" href="#projects"> Check my Work !</a>

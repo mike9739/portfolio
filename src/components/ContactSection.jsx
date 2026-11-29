@@ -1,4 +1,4 @@
-import { Linkedin, Mail, Map, MapPin, Phone, PhoneCall, Send, Twitter } from "lucide-react"
+import { Linkedin, Mail, Map, MapPin, Phone, PhoneCall, Send, Github } from "lucide-react"
 import { ToastContainer, toast } from "react-toastify"
 import { cn } from '@/lib/utils'
 import { useEffect, useRef, useState } from 'react'
@@ -23,7 +23,7 @@ export const ContactSection = () => {
         form.current,
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY
     )
-    .then((result) => {
+    .then(() => {
       toast.success('Message sent successfully!')
       form.current.reset()
     })
@@ -37,7 +37,7 @@ export const ContactSection = () => {
   }
 
   return (
-    <section id="contact" className="py-24 px-24 relative bg-secondary/30">
+    <section id="contact" className="py-24 px-4 relative bg-secondary/30">
       <div className="container mx-auto max-w-5xl">
         <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">Let’s Build Something  <span className="text-primary">Together!</span></h2> 
         <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
@@ -80,11 +80,9 @@ export const ContactSection = () => {
                 </div>
                 <div>
                   <h4 className="font-medium">Location</h4>
-                  <a href="mailto:hello@gmail.com"
-                    className="text-muted-foreground hover:text-primary transition-colors"
-                  >
+                  <p className="text-muted-foreground">
                     Guanajuato, Mexico
-                  </a>
+                  </p>
                 </div>
               </div>
               <div className="pt-8">
@@ -95,8 +93,8 @@ export const ContactSection = () => {
                   <a href="https://www.linkedin.com/in/miguel-vazquez-dev/">
                     <Linkedin />
                   </a>
-                  <a href="https://bsky.app/profile/scarecr0w99.bsky.social">
-                    <Twitter />
+                  <a href="https://github.com/mike9739" target="_blank" rel="noopener noreferrer">
+                    <Github />
                   </a>
                 </div>
               </div>

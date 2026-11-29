@@ -1,81 +1,93 @@
-import { useState } from "react";
-import {cn} from '@/lib/utils'
+import { Cloud, Database, Monitor, Server, Sparkles } from "lucide-react";
+
+const skillGroups = [
+  {
+    title: "Backend",
+    icon: Server,
+    skills: ["PHP", "Laravel", "Python", "Django (DRF)", "FastAPI", "Node.js"],
+  },
+  {
+    title: "Frontend",
+    icon: Monitor,
+    skills: ["JavaScript", "React", "Vue"],
+  },
+  {
+    title: "Databases",
+    icon: Database,
+    skills: ["MySQL", "PostgreSQL", "MongoDB", "Redis"],
+  },
+  {
+    title: "DevOps & Cloud",
+    icon: Cloud,
+    skills: ["Docker", "AWS S3", "AWS EC2", "Git / GitHub"],
+  },
+];
 
 export const SkillSection = () => {
-    const skills = [
-        // Frontend
-        { name: "JavaScript", level: 90, category: "frontend" },
-        { name: "React", level: 70, category: "frontend" },
-        { name: "Vue", level: 70, category: "frontend" },
-      
-        // Backend
-        { name: "Node.js", level: 70, category: "backend" },
-        { name: "Python", level: 80, category: "backend" },
-        { name: "PHP", level: 90, category: "backend" },
-        { name: "Laravel", level: 90, category: "backend" },
-        { name: "Django(DRF)", level: 70, category: "backend" },
-        { name: "Fast API", level: 70, category: "backend" },
-      
-        // DB 
-        { name: "Mysql", level: 90, category: "database" },
-        { name: "Postgres", level: 70, category: "database" },
-        { name: "Redis", level: 85, category: "database" },
-        { name: "Mongo", level: 95, category: "database" },
+  return (
+    <section id="skills" className="py-24 px-4 relative bg-secondary/30">
+      <div className="container mx-auto max-w-5xl">
+        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
+          Technical <span className="text-primary">Skills</span>
+        </h2>
+        <p className="text-muted-foreground text-center mb-12 max-w-xl mx-auto">
+          The technologies I use to build scalable, production-ready software.
+        </p>
 
-        //other
-        { name: "Git/GitHub", level: 90, category: "other tools" },
-        { name: "Docker", level: 70, category: "other tools" },
-        { name: "S3", level: 85, category: "other tools" },
-        { name: "EC2", level: 95, category: "other tools" },
-      ];
-    
-
-    const [activeCategory, setActiveCategory] = useState('all');
-    const categories = ['all','backend','frontend','database','other tools'];
-    const filteredSkills = skills.filter((skill) => activeCategory === "all" ||  skill.category === activeCategory)
-    return(
-        <section id="skills" className="py-24 px-4 relative bg-secondary/30">
-            <div className="container mx-auto max-w-5xl">
-                <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-                    My Technical <span className="text-primary">Skill</span>
-                </h2>
-
-                <div className="flex flex-wrap justify-center gap-4 mb-4">
-                    {categories.map((category,key) => (
-                        <button key={key}
-                        onClick={()=> setActiveCategory(category)} 
-                        className={cn(
-                            "px-5 py-2 rounded-full transition-colors duration-300 capitalize",
-                            activeCategory === category
-                              ? "bg-primary text-primary-foreground"
-                              : "bg-secondary/70 text-foreground hover:bd-secondary"
-                          )}
-                        >
-                            {category}
-                        </button>
-                        
-                    ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {skillGroups.map((group) => {
+            const Icon = group.icon;
+            return (
+              <div
+                key={group.title}
+                className="bg-card p-6 rounded-lg shadow-xs card-hover text-left"
+              >
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="font-semibold text-lg">{group.title}</h3>
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {
-                            filteredSkills.map((skill,key) => (
-                                <div key={key} className="bg-card p-6 rounded-lg shadow-xs card-hover">
-                                    <div className="text-left mb-4">
-                                        <h3 className="font-semibold text-lg">{skill.name}</h3>
-                                    </div>
-                                    <div className="w-full bg-secondary/50 h-2 rounded-full overflow-hidden">
-                                        <div className="bg-primary h-2 rounded-full origin-left animate-[grow_1.5s_ease-out]"
-                                             style={{width:skill.level + '%'}}/>
-                                    </div>
-                                    <div className="text-right mt-1">
-                                        <span className="">{skill.level}%</span>
-                                    </div>
-                                </div>
-                            ))
-                        }
+                <div className="flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3 py-1.5 text-sm font-medium rounded-full bg-secondary text-secondary-foreground border border-border"
+                    >
+                      {skill}
+                    </span>
+                  ))}
                 </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* AI Tools */}
+        <div className="mt-8 bg-card p-6 rounded-lg shadow-xs card-hover text-left">
+          <div className="flex items-center gap-3 mb-4">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary">
+              <Sparkles className="h-5 w-5" />
+            </span>
+            <div>
+              <h3 className="font-semibold text-lg">AI Tools & Prompt Engineering</h3>
+              <p className="text-sm text-muted-foreground">
+                Leveraging LLMs to accelerate development and automate workflows.
+              </p>
             </div>
-        </section>
-    )
-}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {["Claude", "OpenAI", "Kimi", "DeepSeek"].map((tool) => (
+              <span
+                key={tool}
+                className="px-3 py-1.5 text-sm font-medium rounded-full bg-secondary text-secondary-foreground border border-border"
+              >
+                {tool}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
