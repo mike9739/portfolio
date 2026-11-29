@@ -3,7 +3,7 @@ backend:
   repo: mike9739/portfolio
   branch: main
   # Base for the OAuth `begin` endpoint: {base_url}/{auth_endpoint}
-  base_url: https://miguelvu.com
+  base_url: https://www.miguelvu.com
   auth_endpoint: api/begin
 
 # Uploaded images are committed to the repo and served statically.
